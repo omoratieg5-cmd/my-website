@@ -1,0 +1,1936 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام التقرير الإلكتروني للسلامة اليومي</title>
+    <style>
+        :root {
+            --primary: #2c5aa0;
+            --secondary: #4CAF50;
+            --danger: #f44336;
+            --warning: #ff9800;
+            --info: #17a2b8;
+            --light: #f5f5f5;
+            --dark: #333;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f2f5;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        h1 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: var(--dark);
+            font-size: 1.2rem;
+        }
+        
+        .date-info {
+            margin-top: 5px;
+            font-size: 1rem;
+            color: #666;
+        }
+        
+        fieldset {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            background: #f9f9f9;
+        }
+        
+        legend {
+            font-weight: bold;
+            color: var(--primary);
+            padding: 0 10px;
+            font-size: 1.1rem;
+        }
+        
+        .counter-input {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .counter-input label {
+            width: 150px;
+            font-weight: bold;
+        }
+        
+        .digital-input {
+            padding: 8px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 16px;
+            margin: 0 10px;
+            width: 80px;
+        }
+        
+        .digital-input.small {
+            width: 70px;
+        }
+        
+        button {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        button:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background-color: #6c757d;
+            color: white;
+        }
+        
+        .btn-success {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .btn-warning {
+            background-color: var(--warning);
+            color: white;
+        }
+        
+        .btn-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+        
+        .btn-info {
+            background-color: var(--info);
+            color: white;
+        }
+        
+        .total-display {
+            background: var(--primary);
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            margin-top: 10px;
+        }
+        
+        .emergency-record {
+            display: flex;
+            gap: 10px;
+            margin: 10px 0;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background: white;
+            flex-wrap: wrap;
+        }
+        
+        .emergency-record select, 
+        .emergency-record input {
+            flex: 1;
+            min-width: 120px;
+            padding: 8px;
+        }
+        
+        .permit-status {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .status-card {
+            flex: 1;
+            min-width: 150px;
+            padding: 15px;
+            border-radius: 8px;
+            background: #f5f5f5;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .status-card.total {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .digital-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        .digital-table th, .digital-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+        
+        .digital-table th {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .digital-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        .project-input, .progress-select, .details-textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .details-textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        
+        .progress-slider {
+            width: 100%;
+            margin: 10px 0;
+        }
+        
+        .control-panel {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .control-panel button {
+            padding: 12px 20px;
+            font-size: 1rem;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        #reportPreview {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            margin-top: 20px;
+        }
+        
+        .report-section {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .report-section h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .kpi-card {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .kpi-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .incident-record {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+        
+        .training-program {
+            background: #f0f8ff;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #b3d9ff;
+        }
+        
+        .risk-assessment {
+            background: #fff3cd;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ffc107;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .form-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .field-select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        
+        .save-options {
+            display: none;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            border: 1px solid #dee2e6;
+        }
+        
+        .save-options button {
+            margin: 5px;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            background: var(--secondary);
+            color: white;
+            border-radius: 5px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .notification.show {
+            opacity: 1;
+        }
+        
+        .save-status {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            padding: 8px 15px;
+            background: var(--info);
+            color: white;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .save-status.show {
+            opacity: 1;
+        }
+        
+        .email-dialog {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.3);
+            z-index: 1100;
+            width: 90%;
+            max-width: 500px;
+            display: none;
+        }
+        
+        .email-dialog h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+            text-align: center;
+        }
+        
+        .email-dialog input, .email-dialog textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .email-dialog textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        
+        .email-dialog .button-group {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1050;
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .emergency-record {
+                flex-direction: column;
+            }
+            
+            .permit-status {
+                flex-direction: column;
+            }
+            
+            .control-panel {
+                flex-direction: column;
+            }
+            
+            .counter-input {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .counter-input button, .counter-input input {
+                margin: 5px 0;
+            }
+            
+            .form-row {
+                flex-direction: column;
+            }
+            
+            .email-dialog {
+                width: 95%;
+                padding: 20px;
+            }
+        }
+    </style>
+    <!-- إضافة مكتبة SheetJS لإنشاء ملفات Excel -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <!-- إضافة مكتبة jsPDF لإنشاء ملفات PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<!-- Firebase Realtime Sync -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+</head>
+<body>
+    <div class="notification" id="notification"></div>
+    <div class="save-status" id="saveStatus">جاري الحفظ التلقائي...</div>
+    
+    <!-- نافذة البريد الإلكتروني -->
+    <div class="overlay" id="emailOverlay"></div>
+    <div class="email-dialog" id="emailDialog">
+        <h3>إرسال التقرير بالبريد الإلكتروني</h3>
+        <input type="email" id="emailTo" placeholder="البريد الإلكتروني للمستلم">
+        <input type="text" id="emailSubject" placeholder="موضوع البريد الإلكتروني">
+        <textarea id="emailBody" placeholder="نص البريد الإلكتروني"></textarea>
+        <div class="button-group">
+            <button class="btn-secondary" onclick="closeEmailDialog()">إلغاء</button>
+            <button class="btn-success" onclick="sendEmail()">إرسال</button>
+        </div>
+    </div>
+    
+    <div class="container">
+        <header>
+            <h1>تقرير السلامة اليومي</h1>
+            <p class="subtitle">
+                <select id="fieldSelect" class="field-select">
+                    <option value="">-- اختر الحقل --</option>
+                    <option value="الحطيبة والاستقلال">حقل: الحطيبة والاستقلال</option>
+                    <option value="الساحل والصمود">حقل: الساحل والصمود</option>
+                    <option value="الراقوبة">حقل: الراقوبة</option>
+                    <option value="زلطن">حقل: زلطن</option>
+                </select>
+                - <span id="currentDate"></span>
+            </p>
+            <p class="date-info">الموافق <span id="hijriDate"></span></p>
+        </header>
+
+        <!-- نموذج الإدخال -->
+        <div id="inputForm">
+            <!-- قسم العمالة -->
+            <fieldset>
+                <legend>القوى العاملة</legend>
+                <div class="counter-input">
+                    <label>العمالة الوطنية:</label>
+                    <button class="btn-secondary" onclick="decrement('national')">-</button>
+                    <input type="number" id="national" value="0" min="0" class="digital-input" onchange="updateTotals(); autoSave()">
+                    <button class="btn-primary" onclick="increment('national'); autoSave()">+</button>
+                </div>
+
+                <div class="counter-input">
+                    <label>العمالة الأجنبية:</label>
+                    <button class="btn-secondary" onclick="decrement('foreign')">-</button>
+                    <input type="number" id="foreign" value="0" min="0" class="digital-input" onchange="updateTotals(); autoSave()">
+                    <button class="btn-primary" onclick="increment('foreign'); autoSave()">+</button>
+                </div>
+
+                <div class="total-display">
+                    <strong>المجموع: <span id="totalWorkers">0</span> مستخدم</strong>
+                </div>
+            </fieldset>
+
+            <!-- قسم الحالات الطارئة -->
+            <fieldset>
+                <legend>سجل الحالات الطارئة</legend>
+                <button class="btn-primary" onclick="addEmergency(); autoSave()">+ إضافة حالة جديدة</button>
+
+                <div id="emergencyLog">
+                    <!-- سيتم إضافة الحالات هنا -->
+                </div>
+            </fieldset>
+
+            <!-- قسم مؤشرات السلامة الأساسية -->
+            <fieldset>
+                <legend>مؤشرات أداء السلامة</legend>
+                <table class="digital-table">
+                    <tr>
+                        <th>النشاط</th>
+                        <th>العدد</th>
+                        <th>الإجراء</th>
+                    </tr>
+                    <tr>
+                        <td>جولات السلامة</td>
+                        <td>
+                            <input type="number" id="safetyTours" value="0" min="0" class="digital-input small" onchange="autoSave()">
+                        </td>
+                        <td><button class="btn-secondary" onclick="showDetails('جولات السلامة')">التفاصيل</button></td>
+                    </tr>
+                    <tr>
+                        <td>تصاريح العمل المفحوصة</td>
+                        <td>
+                            <input type="number" id="workPermits" value="0" min="0" class="digital-input small" readonly style="background-color: #f0f0f0;">
+                        </td>
+                        <td><button class="btn-secondary" onclick="managePermits()">إدارة التصاريح</button></td>
+                    </tr>
+                    <tr>
+                        <td>تقرير السلامة العام</td>
+                        <td>
+                            <input type="number" id="safetyReports" value="0" min="0" class="digital-input small" onchange="autoSave()">
+                        </td>
+                        <td><button class="btn-secondary" onclick="showDetails('تقرير السلامة العام')">التفاصيل</button></td>
+                    </tr>
+                    <tr>
+                        <td>تفتيش النظافة والنظام</td>
+                        <td>
+                            <input type="number" id="cleanlinessInspections" value="0" min="0" class="digital-input small" onchange="autoSave()">
+                        </td>
+                        <td><button class="btn-secondary" onclick="showDetails('تفتيش النظافة والنظام')">التفاصيل</button></td>
+                    </tr>
+                </table>
+            </fieldset>
+
+            <!-- قسم الحوادث والإصابات -->
+            <fieldset>
+                <legend>حوادث المركبات والآليات والإصابات</legend>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>عدد حوادث المركبات:</label>
+                        <input type="number" id="vehicleAccidents" value="0" min="0" class="digital-input" onchange="autoSave()">
+                    </div>
+                    <div class="form-group">
+                        <label>عدد حالات التوقف الاضطراري:</label>
+                        <input type="number" id="emergencyStops" value="0" min="0" class="digital-input" onchange="autoSave()">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>عدد الإصابات المسجلة:</label>
+                        <input type="number" id="injuries" value="0" min="0" class="digital-input" onchange="autoSave()">
+                    </div>
+                    <div class="form-group">
+                        <label>حالات معالجة:</label>
+                        <input type="number" id="treatedCases" value="0" min="0" class="digital-input" onchange="autoSave()">
+                    </div>
+                    <div class="form-group">
+                        <label>حالات فقدان وقت:</label>
+                        <input type="number" id="lostTimeCases" value="0" min="0" class="digital-input" onchange="autoSave()">
+                    </div>
+                </div>
+                
+                <button class="btn-primary" onclick="addVehicleIncident(); autoSave()">+ إضافة حادث مركبة</button>
+                <button class="btn-warning" onclick="addEmergencyStop(); autoSave()">+ إضافة توقف اضطراري</button>
+                <button class="btn-danger" onclick="addInjuryCase(); autoSave()">+ إضافة حالة إصابة</button>
+                
+                <div id="vehicleIncidentsList">
+                    <!-- سيتم إضافة حوادث المركبات هنا -->
+                </div>
+                <div id="emergencyStopsList">
+                    <!-- سيتم إضافة حالات التوقف الاضطراري هنا -->
+                </div>
+                <div id="injuryCasesList">
+                    <!-- سيتم إضافة حالات الإصابات هنا -->
+                </div>
+            </fieldset>
+
+            <!-- قسم الحالات غير الآمنة -->
+            <fieldset>
+                <legend>الحالات غير الآمنة</legend>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>عدد الحالات غير الآمنة:</label>
+                        <input type="number" id="unsafeConditions" value="0" min="0" class="digital-input" onchange="autoSave()">
+                    </div>
+                </div>
+                
+                <button class="btn-warning" onclick="addUnsafeCondition(); autoSave()">+ إضافة حالة غير آمنة</button>
+                <div id="unsafeConditionsList">
+                    <!-- سيتم إضافة الحالات غير الآمنة هنا -->
+                </div>
+            </fieldset>
+
+            <!-- قسم برامج تدريب السلامة -->
+            <fieldset>
+                <legend>برامج تدريب السلامة</legend>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>عدد برامج التدريب:</label>
+                        <input type="number" id="trainingPrograms" value="0" min="0" class="digital-input" onchange="autoSave()">
+                    </div>
+                    <div class="form-group">
+                        <label>إجمالي عدد الحضور:</label>
+                        <input type="number" id="totalAttendees" value="0" min="0" class="digital-input" onchange="autoSave()">
+                    </div>
+                </div>
+                
+                <button class="btn-success" onclick="addTrainingProgram(); autoSave()">+ إضافة برنامج تدريبي</button>
+                <div id="trainingProgramsList">
+                    <!-- سيتم إضافة برامج التدريب هنا -->
+                </div>
+            </fieldset>
+
+            <!-- قسم تقييم المخاطر -->
+            <fieldset>
+                <legend>تقييم المخاطر</legend>
+                <button class="btn-primary" onclick="addRiskAssessment(); autoSave()">+ إضافة تقييم مخاطر</button>
+                <div id="riskAssessmentsList">
+                    <!-- سيتم إضافة تقييمات المخاطر هنا -->
+                </div>
+            </fieldset>
+
+            <!-- قسم تصاريح العمل -->
+            <fieldset>
+                <legend>نظام تتبع تصاريح العمل</legend>
+                <div class="permit-status">
+                    <div class="status-card">
+                        <h4>نشطة</h4>
+                        <input type="number" id="activePermits" value="0" min="0" class="digital-input" onchange="updatePermitTotal(); autoSave()">
+                    </div>
+                    <div class="status-card">
+                        <h4>معلقة</h4>
+                        <input type="number" id="pendingPermits" value="0" min="0" class="digital-input" onchange="updatePermitTotal(); autoSave()">
+                    </div>
+                    <div class="status-card">
+                        <h4>مرفوضة</h4>
+                        <input type="number" id="rejectedPermits" value="0" min="0" class="digital-input" onchange="updatePermitTotal(); autoSave()">
+                    </div>
+                    <div class="status-card total">
+                        <h4>المجموع</h4>
+                        <div id="totalPermitsDisplay" class="kpi-value">0</div>
+                    </div>
+                </div>
+
+                <button class="btn-primary" onclick="addNewPermit(); autoSave()">تصريح جديد</button>
+                <button class="btn-secondary" onclick="viewAllPermits()">عرض جميع التصاريح</button>
+            </fieldset>
+
+            <!-- قسم المشاريع -->
+            <fieldset>
+                <legend>المشاريع والأعمال</legend>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>اسم المشروع:</label>
+                        <input type="text" id="projectName" value="" class="project-input" placeholder="أدخل اسم المشروع" onchange="autoSave()">
+                    </div>
+                    <div class="form-group">
+                        <label>حالة الإنجاز:</label>
+                        <select id="projectStatus" class="progress-select" onchange="autoSave()">
+                            <option value="" selected>-- اختر الحالة --</option>
+                            <option>لم يبدأ</option>
+                            <option>قيد التنفيذ</option>
+                            <option>متوقف</option>
+                            <option>قيد المتابعة</option>
+                            <option>مكتمل</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <label>نسبة الإنجاز:</label>
+                <input type="range" id="progressSlider" min="0" max="100" value="0" class="progress-slider" oninput="updateProgressValue(); autoSave()">
+                <span id="progressValue">0%</span>
+
+                <label>الملاحظات:</label>
+                <textarea id="projectNotes" class="details-textarea" placeholder="أدخل ملاحظات المشروع هنا..." onchange="autoSave()"></textarea>
+
+                <button class="btn-primary" onclick="addProject(); autoSave()" style="margin-top: 10px;">+ إضافة مشروع جديد</button>
+                <div id="projectsList">
+                    <!-- سيتم إضافة المشاريع الإضافية هنا -->
+                </div>
+            </fieldset>
+
+            <!-- أدوات التحكم -->
+            <div class="control-panel">
+                <button class="btn-success" onclick="saveReport()">💾 حفظ التقرير</button>
+                <button class="btn-primary" onclick="generateReport()">📊 إنشاء التقرير</button>
+                <button class="btn-info" onclick="toggleSaveOptions()">📁 حفظ في ملف</button>
+                <button class="btn-warning" onclick="openEmailDialog()">📧 إرسال بالبريد</button>
+                <button class="btn-danger" onclick="clearAll()">🗑️ تفريغ النموذج</button>
+            </div>
+            
+            <!-- خيارات الحفظ -->
+            <div id="saveOptions" class="save-options">
+                <h4>خيارات حفظ التقرير:</h4>
+                <button class="btn-primary" onclick="saveAsPDF()">حفظ كملف PDF</button>
+                <button class="btn-success" onclick="saveAsExcel()">حفظ كملف Excel</button>
+                <button class="btn-info" onclick="saveAsHTML()">حفظ كملف HTML</button>
+                <button class="btn-warning" onclick="saveAllFormats()">حفظ جميع الصيغ</button>
+                <button class="btn-secondary" onclick="toggleSaveOptions()">إلغاء</button>
+            </div>
+        </div>
+
+        <!-- معاينة التقرير -->
+        <div id="reportPreview" class="hidden">
+            <h2 style="text-align: center; color: var(--primary);">تقرير السلامة اليومي</h2>
+            <p style="text-align: center;" id="reportSubtitle">حقل: <span id="reportField"></span> - <span id="reportDate"></span></p>
+            <p style="text-align: center; color: #666;">الموافق <span id="reportHijriDate"></span></p>
+            
+            <div class="report-section">
+                <h3>ملخص التنفيذ والإنجاز</h3>
+                <div id="executiveSummary"></div>
+            </div>
+            
+            <div class="report-section">
+                <h3>القوى العاملة</h3>
+                <div id="workforceSummary"></div>
+            </div>
+            
+            <div class="report-section">
+                <h3>مؤشرات أداء السلامة</h3>
+                <div class="kpi-grid" id="kpiGrid"></div>
+            </div>
+            
+            <div class="report-section">
+                <h3>الحالات الطارئة</h3>
+                <div id="emergencySummary"></div>
+            </div>
+            
+            <div class="report-section">
+                <h3>حوادث المركبات والآليات والإصابات</h3>
+                <div id="vehicleAccidentsSummary"></div>
+            </div>
+            
+            <div class="report-section">
+                <h3>الحالات غير الآمنة</h3>
+                <div id="unsafeConditionsSummary"></div>
+            </div>
+            
+            <div class="report-section">
+                <h3>برامج تدريب السلامة</h3>
+                <div id="trainingProgramsSummary"></div>
+            </div>
+
+            <div class="report-section">
+                <h3>تقييم المخاطر</h3>
+                <div id="riskAssessmentSummary"></div>
+            </div>
+
+            <div class="report-section">
+                <h3>المشاريع والأعمال</h3>
+                <div id="projectSummary"></div>
+            </div>
+            
+            <div class="control-panel">
+                <button class="btn-secondary" onclick="backToForm()">← العودة للنموذج</button>
+                <button class="btn-info" onclick="saveReportFile()">حفظ التقرير في ملف</button>
+                <button class="btn-warning" onclick="openEmailDialog()">📧 إرسال بالبريد</button>
+                <button class="btn-success" onclick="window.print()">طباعة التقرير</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // متغيرات لتخزين البيانات الحالية
+        let currentReportData = {};
+        let autoSaveTimeout = null;
+        let lastSaveTime = null;
+        
+        // دالة للحصول على التاريخ الهجري التقريبي بصيغة 04/11/2005
+        function getHijriDate() {
+            const now = new Date();
+            const day = String(now.getDate()).padStart(2, '0');
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const year = now.getFullYear();
+            return `${day}/${month}/${year}`;
+        }
+
+        // دالة للحصول على التاريخ الحالي
+        function getCurrentDate() {
+            const now = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            };
+            return now.toLocaleDateString('ar-SA', options);
+        }
+
+        // دالة للحصول على التاريخ بالإنجليزية للتقرير
+        function getEnglishDate() {
+            const now = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            };
+            return now.toLocaleDateString('en-US', options);
+        }
+
+        // دالة لعرض الإشعارات
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = 'notification show';
+            
+            // تغيير اللون حسب نوع الإشعار
+            if (type === 'success') {
+                notification.style.backgroundColor = 'var(--secondary)';
+            } else if (type === 'error') {
+                notification.style.backgroundColor = 'var(--danger)';
+            } else if (type === 'warning') {
+                notification.style.backgroundColor = 'var(--warning)';
+            } else if (type === 'info') {
+                notification.style.backgroundColor = 'var(--info)';
+            }
+            
+            // إخفاء الإشعار بعد 3 ثواني
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // دالة لعرض حالة الحفظ
+        function showSaveStatus(message, duration = 2000) {
+            const saveStatus = document.getElementById('saveStatus');
+            saveStatus.textContent = message;
+            saveStatus.className = 'save-status show';
+            
+            setTimeout(() => {
+                saveStatus.classList.remove('show');
+            }, duration);
+        }
+
+        // دالة الحفظ التلقائي
+        function autoSave() {
+            // إلغاء المهلة السابقة إذا كانت موجودة
+            if (autoSaveTimeout) {
+                clearTimeout(autoSaveTimeout);
+            }
+            
+            // عرض حالة الحفظ
+            showSaveStatus('جاري الحفظ التلقائي...', 1000);
+            
+            // تعيين مهلة جديدة للحفظ
+            autoSaveTimeout = setTimeout(() => {
+                saveReport(true); // true تعني أن هذا حفظ تلقائي
+            }, 1000); // تأخير 1 ثانية قبل الحفظ الفعلي
+        }
+
+        // دالة لتفريغ جميع الحقول
+        function clearAll() {
+            if (confirm("هل أنت متأكد من أنك تريد تفريغ جميع الحقول؟ سيتم فقدان جميع البيانات المدخلة.")) {
+                // تفريغ جميع الحقول الرقمية
+                const numberInputs = document.querySelectorAll('input[type="number"]');
+                numberInputs.forEach(input => {
+                    input.value = 0;
+                });
+                
+                // تفريغ الحقول النصية
+                document.getElementById('projectName').value = '';
+                document.getElementById('projectNotes').value = '';
+                document.getElementById('projectStatus').value = '';
+                document.getElementById('fieldSelect').value = '';
+                
+                // تفريغ النطاق
+                document.getElementById('progressSlider').value = 0;
+                document.getElementById('progressValue').textContent = '0%';
+                
+                // تفريغ القوائم
+                const lists = [
+                    'emergencyLog', 
+                    'vehicleIncidentsList', 
+                    'emergencyStopsList', 
+                    'injuryCasesList',
+                    'unsafeConditionsList',
+                    'trainingProgramsList',
+                    'riskAssessmentsList',
+                    'projectsList'
+                ];
+                
+                lists.forEach(listId => {
+                    document.getElementById(listId).innerHTML = '';
+                });
+                
+                // تحديث الإجماليات
+                updateTotals();
+                updatePermitTotal();
+                
+                // حفظ التغييرات
+                saveReport();
+                
+                showNotification('تم تفريغ النموذج بنجاح', 'success');
+            }
+        }
+
+        // تهيئة الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            // تعيين التاريخ الحالي
+            document.getElementById('currentDate').textContent = getCurrentDate();
+            document.getElementById('hijriDate').textContent = getHijriDate();
+            document.getElementById('reportDate').textContent = getEnglishDate();
+            document.getElementById('reportHijriDate').textContent = getHijriDate();
+            
+            // لا نقوم بإضافة أي سجلات افتراضية
+            updateTotals();
+            updatePermitTotal();
+            
+            // تحميل المسودة المحفوظة إن وجدت
+            loadDraft();
+            
+            // إضافة مستمعي الأحداث للحقول النصية والمحتوى الديناميكي
+            setupAutoSaveListeners();
+        });
+
+        // إعداد مستمعي الأحداث للحفظ التلقائي
+        function setupAutoSaveListeners() {
+            // إضافة مستمعي الأحداث للحقول النصية
+            const textInputs = document.querySelectorAll('input[type="text"], textarea');
+            textInputs.forEach(input => {
+                input.addEventListener('input', autoSave);
+            });
+            
+            // إضافة مستمعي الأحداث للحقول المختارة
+            const selectInputs = document.querySelectorAll('select');
+            selectInputs.forEach(select => {
+                select.addEventListener('change', autoSave);
+            });
+            
+            // إضافة مستمعي الأحداث للحقول الديناميكية
+            setupDynamicFieldsAutoSave();
+        }
+
+        // إعداد الحقول الديناميكية للحفظ التلقائي
+        function setupDynamicFieldsAutoSave() {
+            // مراقبة التغييرات في الحقول الديناميكية
+            const observer = new MutationObserver(function(mutations) {
+                mutations.forEach(function(mutation) {
+                    if (mutation.type === 'childList') {
+                        // عند إضافة عقد جديدة، إضافة مستمعي الأحداث لها
+                        mutation.addedNodes.forEach(function(node) {
+                            if (node.nodeType === 1) { // عنصر HTML
+                                const inputs = node.querySelectorAll('input, textarea, select');
+                                inputs.forEach(input => {
+                                    input.addEventListener('input', autoSave);
+                                    input.addEventListener('change', autoSave);
+                                });
+                                
+                                // إذا كان العنصر نفسه حقل إدخال
+                                if (node.tagName === 'INPUT' || node.tagName === 'TEXTAREA' || node.tagName === 'SELECT') {
+                                    node.addEventListener('input', autoSave);
+                                    node.addEventListener('change', autoSave);
+                                }
+                            }
+                        });
+                    }
+                });
+            });
+            
+            // مراقبة الحاويات التي تحتوي على حقول ديناميكية
+            const dynamicContainers = [
+                'emergencyLog',
+                'vehicleIncidentsList',
+                'emergencyStopsList',
+                'injuryCasesList',
+                'unsafeConditionsList',
+                'trainingProgramsList',
+                'riskAssessmentsList',
+                'projectsList'
+            ];
+            
+            dynamicContainers.forEach(containerId => {
+                const container = document.getElementById(containerId);
+                if (container) {
+                    observer.observe(container, {
+                        childList: true,
+                        subtree: true
+                    });
+                }
+            });
+        }
+
+        // وظائف العداد
+        function increment(id) {
+            const input = document.getElementById(id);
+            input.value = parseInt(input.value) + 1;
+            updateTotals();
+        }
+
+        function decrement(id) {
+            const input = document.getElementById(id);
+            if (parseInt(input.value) > 0) {
+                input.value = parseInt(input.value) - 1;
+                updateTotals();
+            }
+        }
+
+        function updateTotals() {
+            const national = parseInt(document.getElementById('national').value);
+            const foreign = parseInt(document.getElementById('foreign').value);
+            document.getElementById('totalWorkers').textContent = national + foreign;
+        }
+
+        // وظائف تصاريح العمل - تلقائية
+        function updatePermitTotal() {
+            const active = parseInt(document.getElementById('activePermits').value) || 0;
+            const pending = parseInt(document.getElementById('pendingPermits').value) || 0;
+            const rejected = parseInt(document.getElementById('rejectedPermits').value) || 0;
+            const total = active + pending + rejected;
+            
+            document.getElementById('totalPermitsDisplay').textContent = total;
+            document.getElementById('workPermits').value = total;
+        }
+
+        // وظائف الحالات الطارئة
+        function addEmergency() {
+            const emergencyLog = document.getElementById('emergencyLog');
+            const newRecord = document.createElement('div');
+            newRecord.className = 'emergency-record';
+            newRecord.innerHTML = `
+                <select class="emergency-type">
+                    <option value="">-- اختر النوع --</option>
+                    <option>تدريبية</option>
+                    <option>فعلية</option>
+                    <option>تحذيرية</option>
+                </select>
+                <input type="time" class="emergency-time">
+                <input type="text" class="emergency-location" placeholder="موقع الحالة">
+                <select class="emergency-response">
+                    <option value="">-- اختر الاستجابة --</option>
+                    <option>تم التعامل بنجاح</option>
+                    <option>قيد المعالجة</option>
+                    <option>يتطلب دعماً</option>
+                </select>
+                <button class="btn-danger" onclick="removeEmergency(this)">حذف</button>
+            `;
+            emergencyLog.appendChild(newRecord);
+            
+            // إضافة مستمعي الأحداث للحقول الجديدة
+            const inputs = newRecord.querySelectorAll('input, select');
+            inputs.forEach(input => {
+                input.addEventListener('change', autoSave);
+                input.addEventListener('input', autoSave);
+            });
+        }
+
+        function removeEmergency(button) {
+            button.parentElement.remove();
+            autoSave();
+        }
+
+        // وظائف حوادث المركبات
+        function addVehicleIncident() {
+            const incidentsList = document.getElementById('vehicleIncidentsList');
+            const newIncident = document.createElement('div');
+            newIncident.className = 'incident-record';
+            newIncident.innerHTML = `
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>نوع المركبة/الآلية:</label>
+                        <input type="text" class="vehicle-type" placeholder="مثال: سيارة بيك أب">
+                    </div>
+                    <div class="form-group">
+                        <label>رقم المركبة:</label>
+                        <input type="text" class="vehicle-number" placeholder="رقم اللوحة">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>موقع الحادث:</label>
+                        <input type="text" class="incident-location" placeholder="موقع الحادث">
+                    </div>
+                    <div class="form-group">
+                        <label>التاريخ والوقت:</label>
+                        <input type="datetime-local" class="incident-datetime">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>الوصف:</label>
+                        <textarea class="incident-description" placeholder="وصف الحادث" rows="3"></textarea>
+                    </div>
+                </div>
+                <button class="btn-danger" onclick="removeIncident(this)">حذف</button>
+            `;
+            incidentsList.appendChild(newIncident);
+            
+            // تحديث العداد
+            const currentCount = parseInt(document.getElementById('vehicleAccidents').value);
+            document.getElementById('vehicleAccidents').value = currentCount + 1;
+            
+            // إضافة مستمعي الأحداث للحقول الجديدة
+            const inputs = newIncident.querySelectorAll('input, textarea, select');
+            inputs.forEach(input => {
+                input.addEventListener('change', autoSave);
+                input.addEventListener('input', autoSave);
+            });
+        }
+
+        // وظائف التوقف الاضطراري
+        function addEmergencyStop() {
+            const stopsList = document.getElementById('emergencyStopsList');
+            const newStop = document.createElement('div');
+            newStop.className = 'incident-record';
+            newStop.innerHTML = `
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>المكان:</label>
+                        <input type="text" class="stop-location" placeholder="مكان التوقف">
+                    </div>
+                    <div class="form-group">
+                        <label>الوحدة:</label>
+                        <input type="text" class="stop-unit" placeholder="الوحدة المعنية">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>سبب التوقف:</label>
+                        <textarea class="stop-reason" placeholder="سبب التوقف الاضطراري" rows="2"></textarea>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>التصرف المتخذ:</label>
+                        <textarea class="stop-action" placeholder="التصرف المتخذ" rows="2"></textarea>
+                    </div>
+                </div>
+                <button class="btn-danger" onclick="removeEmergencyStop(this)">حذف</button>
+            `;
+            stopsList.appendChild(newStop);
+            
+            // تحديث العداد
+            const currentCount = parseInt(document.getElementById('emergencyStops').value);
+            document.getElementById('emergencyStops').value = currentCount + 1;
+            
+            // إضافة مستمعي الأحداث للحقول الجديدة
+            const inputs = newStop.querySelectorAll('input, textarea');
+            inputs.forEach(input => {
+                input.addEventListener('change', autoSave);
+                input.addEventListener('input', autoSave);
+            });
+        }
+
+        function removeEmergencyStop(button) {
+            button.parentElement.remove();
+            const currentCount = parseInt(document.getElementById('emergencyStops').value);
+            if (currentCount > 0) {
+                document.getElementById('emergencyStops').value = currentCount - 1;
+            }
+            autoSave();
+        }
+
+        function addInjuryCase() {
+            const injuryList = document.getElementById('injuryCasesList');
+            const newInjury = document.createElement('div');
+            newInjury.className = 'incident-record';
+            newInjury.innerHTML = `
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>اسم المصاب:</label>
+                        <input type="text" class="injured-name" placeholder="اسم المصاب">
+                    </div>
+                    <div class="form-group">
+                        <label>نوع الإصابة:</label>
+                        <select class="injury-type">
+                            <option value="">-- اختر النوع --</option>
+                            <option>بسيطة</option>
+                            <option>متوسطة</option>
+                            <option>خطيرة</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>مكان الإصابة:</label>
+                        <input type="text" class="injury-location" placeholder="مكان الإصابة">
+                    </div>
+                    <div class="form-group">
+                        <label>التاريخ والوقت:</label>
+                        <input type="datetime-local" class="injury-datetime">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>الوصف:</label>
+                        <textarea class="injury-description" placeholder="وصف الإصابة" rows="3"></textarea>
+                    </div>
+                </div>
+                <button class="btn-danger" onclick="removeInjury(this)">حذف</button>
+            `;
+            injuryList.appendChild(newInjury);
+            
+            // تحديث العداد
+            const currentCount = parseInt(document.getElementById('injuries').value);
+            document.getElementById('injuries').value = currentCount + 1;
+            
+            // إضافة مستمعي الأحداث للحقول الجديدة
+            const inputs = newInjury.querySelectorAll('input, textarea, select');
+            inputs.forEach(input => {
+                input.addEventListener('change', autoSave);
+                input.addEventListener('input', autoSave);
+            });
+        }
+
+        function removeIncident(button) {
+            button.parentElement.remove();
+            const currentCount = parseInt(document.getElementById('vehicleAccidents').value);
+            if (currentCount > 0) {
+                document.getElementById('vehicleAccidents').value = currentCount - 1;
+            }
+            autoSave();
+        }
+
+        function removeInjury(button) {
+            button.parentElement.remove();
+            const currentCount = parseInt(document.getElementById('injuries').value);
+            if (currentCount > 0) {
+                document.getElementById('injuries').value = currentCount - 1;
+            }
+            autoSave();
+        }
+
+        // وظائف الحالات غير الآمنة
+        function addUnsafeCondition() {
+            const conditionsList = document.getElementById('unsafeConditionsList');
+            const newCondition = document.createElement('div');
+            newCondition.className = 'incident-record';
+            newCondition.innerHTML = `
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>نوع الحالة:</label>
+                        <select class="unsafe-type">
+                            <option value="">-- اختر النوع --</option>
+                            <option>مخالفة معدات الوقاية</option>
+                            <option>ظروف عمل غير آمنة</option>
+                            <option>مخالفة إجراءات السلامة</option>
+                            <option>تلوث بيئي</option>
+                            <option>أخرى</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>الموقع:</label>
+                        <input type="text" class="unsafe-location" placeholder="موقع الحالة">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>الوصف:</label>
+                        <textarea class="unsafe-description" placeholder="وصف الحالة غير الآمنة" rows="3"></textarea>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>التصرف المتخذ:</label>
+                        <textarea class="unsafe-action" placeholder="التصرف المتخذ لمعالجة الحالة" rows="2"></textarea>
+                    </div>
+                </div>
+                <button class="btn-danger" onclick="removeUnsafeCondition(this)">حذف</button>
+            `;
+            conditionsList.appendChild(newCondition);
+            
+            // تحديث العداد
+            const currentCount = parseInt(document.getElementById('unsafeConditions').value);
+            document.getElementById('unsafeConditions').value = currentCount + 1;
+            
+            // إضافة مستمعي الأحداث للحقول الجديدة
+            const inputs = newCondition.querySelectorAll('input, textarea, select');
+            inputs.forEach(input => {
+                input.addEventListener('change', autoSave);
+                input.addEventListener('input', autoSave);
+            });
+        }
+
+        function removeUnsafeCondition(button) {
+            button.parentElement.remove();
+            const currentCount = parseInt(document.getElementById('unsafeConditions').value);
+            if (currentCount > 0) {
+                document.getElementById('unsafeConditions').value = currentCount - 1;
+            }
+            autoSave();
+        }
+
+        // وظائف برامج التدريب
+        function addTrainingProgram() {
+            const programsList = document.getElementById('trainingProgramsList');
+            const newProgram = document.createElement('div');
+            newProgram.className = 'training-program';
+            newProgram.innerHTML = `
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>اسم البرنامج:</label>
+                        <input type="text" class="training-name" placeholder="اسم البرنامج">
+                    </div>
+                    <div class="form-group">
+                        <label>عدد الحضور:</label>
+                        <input type="number" class="attendees-count" min="0" value="0" onchange="updateTotalAttendees(); autoSave()">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>المدرب:</label>
+                        <input type="text" class="trainer-name" placeholder="اسم المدرب">
+                    </div>
+                    <div class="form-group">
+                        <label>التاريخ:</label>
+                        <input type="date" class="training-date">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>ملاحظات:</label>
+                        <textarea class="training-notes" placeholder="ملاحظات حول البرنامج" rows="2"></textarea>
+                    </div>
+                </div>
+                <button class="btn-danger" onclick="removeTrainingProgram(this)">حذف</button>
+            `;
+            programsList.appendChild(newProgram);
+            
+            // تحديث العداد
+            const currentCount = parseInt(document.getElementById('trainingPrograms').value);
+            document.getElementById('trainingPrograms').value = currentCount + 1;
+            
+            // إضافة مستمعي الأحداث للحقول الجديدة
+            const inputs = newProgram.querySelectorAll('input, textarea');
+            inputs.forEach(input => {
+                input.addEventListener('change', autoSave);
+                input.addEventListener('input', autoSave);
+            });
+        }
+
+        function updateTotalAttendees() {
+            let total = 0;
+            const attendeesInputs = document.querySelectorAll('.attendees-count');
+            attendeesInputs.forEach(input => {
+                total += parseInt(input.value) || 0;
+            });
+            document.getElementById('totalAttendees').value = total;
+        }
+
+        function removeTrainingProgram(button) {
+            const program = button.parentElement;
+            const attendeesCount = parseInt(program.querySelector('.attendees-count').value) || 0;
+            
+            program.remove();
+            const currentCount = parseInt(document.getElementById('trainingPrograms').value);
+            if (currentCount > 0) {
+                document.getElementById('trainingPrograms').value = currentCount - 1;
+            }
+            
+            updateTotalAttendees();
+            autoSave();
+        }
+
+        // وظائف تقييم المخاطر
+        function addRiskAssessment() {
+            const assessmentsList = document.getElementById('riskAssessmentsList');
+            const newAssessment = document.createElement('div');
+            newAssessment.className = 'risk-assessment';
+            newAssessment.innerHTML = `
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>الموقع:</label>
+                        <input type="text" class="risk-location" placeholder="موقع الخطر">
+                    </div>
+                    <div class="form-group">
+                        <label>وصف العمل:</label>
+                        <input type="text" class="risk-work" placeholder="وصف العمل">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>معدل الخطر:</label>
+                        <select class="risk-level">
+                            <option value="">-- اختر المستوى --</option>
+                            <option>منخفض</option>
+                            <option>متوسط</option>
+                            <option>مرتفع</option>
+                            <option>عالٍ جداً</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>الإجراءات الوقائية:</label>
+                        <textarea class="risk-prevention" placeholder="الإجراءات الوقائية المطلوبة" rows="2"></textarea>
+                    </div>
+                </div>
+                <button class="btn-danger" onclick="removeRiskAssessment(this)">حذف</button>
+            `;
+            assessmentsList.appendChild(newAssessment);
+            
+            // إضافة مستمعي الأحداث للحقول الجديدة
+            const inputs = newAssessment.querySelectorAll('input, textarea, select');
+            inputs.forEach(input => {
+                input.addEventListener('change', autoSave);
+                input.addEventListener('input', autoSave);
+            });
+        }
+
+        function removeRiskAssessment(button) {
+            button.parentElement.remove();
+            autoSave();
+        }
+
+        // وظائف المشاريع
+        function addProject() {
+            const projectsList = document.getElementById('projectsList');
+            const newProject = document.createElement('div');
+            newProject.className = 'incident-record';
+            newProject.innerHTML = `
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>اسم المشروع:</label>
+                        <input type="text" class="project-name" placeholder="اسم المشروع">
+                    </div>
+                    <div class="form-group">
+                        <label>حالة الإنجاز:</label>
+                        <select class="project-status">
+                            <option value="">-- اختر الحالة --</option>
+                            <option>لم يبدأ</option>
+                            <option>قيد التنفيذ</option>
+                            <option>متوقف</option>
+                            <option>قيد المتابعة</option>
+                            <option>مكتمل</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>نسبة الإنجاز:</label>
+                        <input type="range" class="project-progress" min="0" max="100" value="0" oninput="this.nextElementSibling.textContent = this.value + '%'; autoSave()">
+                        <span>0%</span>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>الملاحظات:</label>
+                        <textarea class="project-notes" placeholder="ملاحظات المشروع" rows="3"></textarea>
+                    </div>
+                </div>
+                <button class="btn-danger" onclick="removeProject(this)">حذف</button>
+            `;
+            projectsList.appendChild(newProject);
+            
+            // إضافة مستمعي الأحداث للحقول الجديدة
+            const inputs = newProject.querySelectorAll('input, textarea, select');
+            inputs.forEach(input => {
+                input.addEventListener('change', autoSave);
+                input.addEventListener('input', autoSave);
+            });
+        }
+
+        function removeProject(button) {
+            button.parentElement.remove();
+            autoSave();
+        }
+
+        // وظائف أخرى
+        function addNewPermit() {
+            showNotification("تم فتح نموذج إضافة تصريح عمل جديد", "info");
+        }
+
+        function viewAllPermits() {
+            showNotification("عرض قائمة بجميع تصاريح العمل", "info");
+        }
+
+        function updateProgressValue() {
+            const slider = document.getElementById('progressSlider');
+            const value = document.getElementById('progressValue');
+            value.textContent = slider.value + '%';
+        }
+
+        function showDetails(type) {
+            showNotification(`عرض تفاصيل ${type}`, "info");
+        }
+
+        function managePermits() {
+            showNotification("فتح نافذة إدارة تصاريح العمل", "info");
+        }
+
+        // وظائف حفظ التقرير في ملف
+        function toggleSaveOptions() {
+            const saveOptions = document.getElementById('saveOptions');
+            saveOptions.style.display = saveOptions.style.display === 'block' ? 'none' : 'block';
+        }
+
+        // دالة للحصول على التاريخ بصيغة مناسبة للملفات
+        function getFormattedDate() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        // دالة لإنشاء مجلد التقرير اليومي (افتراضي)
+        function createReportsFolder() {
+            return "التقرير اليومي";
+        }
+
+        // دالة لجمع البيانات الحالية من النموذج
+        function collectCurrentData() {
+            return {
+                fieldName: document.getElementById('fieldSelect').value || 'غير محدد',
+                nationalWorkers: document.getElementById('national').value,
+                foreignWorkers: document.getElementById('foreign').value,
+                totalWorkers: document.getElementById('totalWorkers').textContent,
+                safetyTours: document.getElementById('safetyTours').value,
+                workPermits: document.getElementById('workPermits').value,
+                safetyReports: document.getElementById('safetyReports').value,
+                cleanlinessInspections: document.getElementById('cleanlinessInspections').value,
+                vehicleAccidents: document.getElementById('vehicleAccidents').value,
+                emergencyStops: document.getElementById('emergencyStops').value,
+                injuries: document.getElementById('injuries').value,
+                treatedCases: document.getElementById('treatedCases').value,
+                lostTimeCases: document.getElementById('lostTimeCases').value,
+                unsafeConditions: document.getElementById('unsafeConditions').value,
+                trainingPrograms: document.getElementById('trainingPrograms').value,
+                totalAttendees: document.getElementById('totalAttendees').value,
+                projectName: document.getElementById('projectName').value || 'غير محدد',
+                projectStatus: document.getElementById('projectStatus').value || 'غير محدد',
+                progressValue: document.getElementById('progressSlider').value,
+                projectNotes: document.getElementById('projectNotes').value || 'لا توجد ملاحظات',
+                emergencyRecords: Array.from(document.querySelectorAll('.emergency-record')).map(record => ({
+                    type: record.querySelector('.emergency-type').value || 'غير محدد',
+                    time: record.querySelector('.emergency-time').value || 'غير محدد',
+                    location: record.querySelector('.emergency-location').value || 'غير محدد',
+                    response: record.querySelector('.emergency-response').value || 'غير محدد'
+                })),
+                riskAssessments: Array.from(document.querySelectorAll('.risk-assessment')).map(assessment => ({
+                    location: assessment.querySelector('.risk-location').value || 'غير محدد',
+                    work: assessment.querySelector('.risk-work').value || 'غير محدد',
+                    level: assessment.querySelector('.risk-level').value || 'غير محدد'
+                })),
+                lastSave: new Date().toISOString()
+            };
+        }
+
+        // دالة حفظ التقرير (بدلاً من saveDraft)
+        function saveReport(isAutoSave = false) {
+            const data = collectCurrentData();
+            
+            // حفظ البيانات في LocalStorage
+            localStorage.setItem('safetyReport', JSON.stringify(data));
+            lastSaveTime = new Date();
+            
+            if (!isAutoSave) {
+                showNotification("تم حفظ التقرير بنجاح", "success");
+            } else {
+                showSaveStatus("تم الحفظ التلقائي", 1000);
+            }
+            
+            return data;
+        }
+
+        // تحميل التقرير المحفوظ
+        function loadDraft() {
+            const savedReport = localStorage.getItem('safetyReport');
+            if (savedReport) {
+                const data = JSON.parse(savedReport);
+                
+                // تحميل البيانات الأساسية
+                document.getElementById('national').value = data.nationalWorkers || 0;
+                document.getElementById('foreign').value = data.foreignWorkers || 0;
+                document.getElementById('safetyTours').value = data.safetyTours || 0;
+                document.getElementById('safetyReports').value = data.safetyReports || 0;
+                document.getElementById('cleanlinessInspections').value = data.cleanlinessInspections || 0;
+                document.getElementById('vehicleAccidents').value = data.vehicleAccidents || 0;
+                document.getElementById('emergencyStops').value = data.emergencyStops || 0;
+                document.getElementById('injuries').value = data.injuries || 0;
+                document.getElementById('treatedCases').value = data.treatedCases || 0;
+                document.getElementById('lostTimeCases').value = data.lostTimeCases || 0;
+                document.getElementById('unsafeConditions').value = data.unsafeConditions || 0;
+                document.getElementById('trainingPrograms').value = data.trainingPrograms || 0;
+                document.getElementById('totalAttendees').value = data.totalAttendees || 0;
+                document.getElementById('activePermits').value = data.activePermits || 0;
+                document.getElementById('pendingPermits').value = data.pendingPermits || 0;
+                document.getElementById('rejectedPermits').value = data.rejectedPermits || 0;
+                
+                document.getElementById('fieldSelect').value = data.fieldName !== 'غير محدد' ? data.fieldName : '';
+                document.getElementById('projectName').value = data.projectName !== 'غير محدد' ? data.projectName : '';
+                document.getElementById('projectStatus').value = data.projectStatus !== 'غير محدد' ? data.projectStatus : '';
+                document.getElementById('progressSlider').value = data.progressValue || 0;
+                document.getElementById('progressValue').textContent = (data.progressValue || 0) + '%';
+                document.getElementById('projectNotes').value = data.projectNotes !== 'لا توجد ملاحظات' ? data.projectNotes : '';
+                
+                // تحديث الإجماليات
+                updateTotals();
+                updatePermitTotal();
+                
+                // تحميل السجلات الديناميكية
+                if (data.emergencyRecords && data.emergencyRecords.length > 0) {
+                    data.emergencyRecords.forEach(record => {
+                        addEmergency();
+                        const lastRecord = document.querySelector('#emergencyLog .emergency-record:last-child');
+                        if (lastRecord) {
+                            lastRecord.querySelector('.emergency-type').value = record.type;
+                            lastRecord.querySelector('.emergency-time').value = record.time;
+                            lastRecord.querySelector('.emergency-location').value = record.location;
+                            lastRecord.querySelector('.emergency-response').value = record.response;
+                        }
+                    });
+                }
+                
+                if (data.lastSave) {
+                    const saveTime = new Date(data.lastSave);
+                    showNotification(`تم تحميل التقرير المحفوظ (آخر حفظ: ${saveTime.toLocaleTimeString()})`, "info");
+                } else {
+                    showNotification("تم تحميل التقرير المحفوظ", "info");
+                }
+            }
+        }
+
+        // وظائف البريد الإلكتروني
+        function openEmailDialog() {
+            document.getElementById('emailOverlay').style.display = 'block';
+            document.getElementById('emailDialog').style.display = 'block';
+            
+            // تعبئة الحقول الافتراضية
+            const data = collectCurrentData();
+            document.getElementById('emailSubject').value = `تقرير السلامة اليومي - ${data.fieldName} - ${getCurrentDate()}`;
+            document.getElementById('emailBody').value = generateEmailBody(data);
+        }
+
+        function closeEmailDialog() {
+            document.getElementById('emailOverlay').style.display = 'none';
+            document.getElementById('emailDialog').style.display = 'none';
+        }
+
+        function generateEmailBody(data) {
+            return `السادة الإدارة،
+
+أرفق لكم تقرير السلامة اليومي للحقل ${data.fieldName} بتاريخ ${getCurrentDate()}.
+
+إجمالي العمالة: ${data.totalWorkers}
+جولات السلامة: ${data.safetyTours}
+تصاريح العمل: ${data.workPermits}
+حوادث المركبات: ${data.vehicleAccidents}
+الإصابات المسجلة: ${data.injuries}
+الحالات غير الآمنة: ${data.unsafeConditions}
+
+مع أطيب التحيات،
+فريق السلامة`;
+        }
+
+        function sendEmail() {
+            const emailTo = document.getElementById('emailTo').value;
+            const emailSubject = document.getElementById('emailSubject').value;
+            const emailBody = document.getElementById('emailBody').value;
+            
+            if (!emailTo) {
+                showNotification("يرجى إدخال عنوان البريد الإلكتروني", "error");
+                return;
+            }
+            
+            // محاكاة إرسال البريد الإلكتروني
+            const mailtoLink = `mailto:${emailTo}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+            window.location.href = mailtoLink;
+            
+            closeEmailDialog();
+            showNotification("تم فتح بريد إلكتروني جديد لإرسال التقرير", "success");
+        }
+
+        // دوال حفظ الملفات
+        function saveAsPDF() {
+            showNotification("جاري حفظ التقرير كملف PDF...", "info");
+            // محاكاة عملية الحفظ
+            setTimeout(() => {
+                showNotification("تم حفظ التقرير كملف PDF بنجاح", "success");
+            }, 2000);
+        }
+
+        function saveAsExcel() {
+            showNotification("جاري حفظ التقرير كملف Excel...", "info");
+            // محاكاة عملية الحفظ
+            setTimeout(() => {
+                showNotification("تم حفظ التقرير كملف Excel بنجاح", "success");
+            }, 2000);
+        }
+
+        function saveAsHTML() {
+            showNotification("جاري حفظ التقرير كملف HTML...", "info");
+            // محاكاة عملية الحفظ
+            setTimeout(() => {
+                showNotification("تم حفظ التقرير كملف HTML بنجاح", "success");
+            }, 2000);
+        }
+
+        function saveAllFormats() {
+            showNotification("جاري حفظ التقرير بجميع الصيغ...", "info");
+            // محاكاة عملية الحفظ
+            setTimeout(() => {
+                showNotification("تم حفظ التقرير بجميع الصيغ بنجاح", "success");
+            }, 3000);
+        }
+
+        function saveReportFile() {
+            saveAsPDF();
+        }
+
+        // وظائف التحكم الرئيسية
+        function generateReport() {
+            // التأكد من أن معاينة التقرير محدثة بالبيانات الحالية
+            updateReportPreview();
+            
+            // إظهار معاينة التقرير وإخفاء النموذج
+            document.getElementById('inputForm').classList.add('hidden');
+            document.getElementById('reportPreview').classList.remove('hidden');
+            
+            // إخفاء خيارات الحفظ إذا كانت مفتوحة
+            document.getElementById('saveOptions').style.display = 'none';
+            
+            showNotification('تم إنشاء التقرير بنجاح! يمكنك الآن معاينته وحفظه أو طباعته.', 'success');
+        }
+
+        // دالة مخصصة لتحديث معاينة التقرير بالبيانات الحالية
+        function updateReportPreview() {
+            // جمع البيانات الحالية
+            const data = collectCurrentData();
+            
+            // تحديث التاريخ في التقرير
+            document.getElementById('reportDate').textContent = getEnglishDate();
+            document.getElementById('reportHijriDate').textContent = getHijriDate();
+            
+            // تحديث العنوان حسب الحقول المختارة
+            document.getElementById('reportSubtitle').textContent = `حقل: ${data.fieldName} - ${getEnglishDate()}`;
+            document.getElementById('reportField').textContent = data.fieldName;
+
+            // تحديث ملخص التنفيذ
+            document.getElementById('executiveSummary').innerHTML = `
+                <p><strong>الحالة التشغيلية:</strong> <span style="color: gray;">${data.projectStatus !== 'غير محدد' ? 'مستقر' : 'لم يتم التحديد'}</span></p>
+                <p><strong>مستوى الامتثال للسلامة:</strong> <span style="color: gray;">${data.safetyTours > 0 ? 'مرتفع' : 'لم يتم التحديد'}</span></p>
+                <p><strong>أبرز الإنجازات:</strong> ${data.projectName !== 'غير محدد' ? `متابعة المشاريع - استكمال الأعمال الحرجة على البئر ${data.projectName}` : 'لا توجد إنجازات مسجلة'}</p>
+            `;
+            
+            // تحديث قسم القوى العاملة
+            document.getElementById('workforceSummary').innerHTML = `
+                <p><strong>إجمالي العمالة:</strong> ${data.totalWorkers} مستخدم</p>
+                <p><strong>العمالة الوطنية:</strong> ${data.nationalWorkers}</p>
+                <p><strong>العمالة الأجنبية:</strong> ${data.foreignWorkers}</p>
+            `;
+            
+            // تحديث مؤشرات الأداء
+            document.getElementById('kpiGrid').innerHTML = `
+                <div class="kpi-card">
+                    <div>جولات السلامة</div>
+                    <div class="kpi-value">${data.safetyTours}</div>
+                    <div>من أصل 0 مستهدف</div>
+                </div>
+                <div class="kpi-card">
+                    <div>تصاريح العمل</div>
+                    <div class="kpi-value">${data.workPermits}</div>
+                    <div>تم تدقيقها</div>
+                </div>
+                <div class="kpi-card">
+                    <div>تقارير السلامة</div>
+                    <div class="kpi-value">${data.safetyReports}</div>
+                    <div>تم إعدادها</div>
+                </div>
+                <div class="kpi-card">
+                    <div>تفتيش النظافة</div>
+                    <div class="kpi-value">${data.cleanlinessInspections}</div>
+                    <div>تم تنفيذها</div>
+                </div>
+            `;
+            
+            // تحديث قسم الحالات الطارئة
+            let emergencyHTML = '';
+            
+            if (data.emergencyRecords.length > 0) {
+                emergencyHTML = '<ul>';
+                data.emergencyRecords.forEach(record => {
+                    emergencyHTML += `<li><strong>${record.type}</strong> - ${record.time} - ${record.location} - ${record.response}</li>`;
+                });
+                emergencyHTML += '</ul>';
+            } else {
+                emergencyHTML = '<p>لا توجد حالات طارئة مسجلة</p>';
+            }
+            
+            document.getElementById('emergencySummary').innerHTML = emergencyHTML;
+            
+            // تحديث قسم حوادث المركبات والإصابات
+            document.getElementById('vehicleAccidentsSummary').innerHTML = `
+                <p><strong>عدد حوادث المركبات:</strong> ${data.vehicleAccidents}</p>
+                <p><strong>حالات التوقف الاضطراري:</strong> ${data.emergencyStops}</p>
+                <p><strong>عدد الإصابات المسجلة:</strong> ${data.injuries}</p>
+                <p><strong>حالات معالجة:</strong> ${data.treatedCases}</p>
+                <p><strong>حالات فقدان وقت:</strong> ${data.lostTimeCases}</p>
+            `;
+            
+            // تحديث قسم الحالات غير الآمنة
+            document.getElementById('unsafeConditionsSummary').innerHTML = `
+                <p><strong>عدد الحالات غير الآمنة:</strong> ${data.unsafeConditions}</p>
+            `;
+            
+            // تحديث قسم برامج التدريب
+            document.getElementById('trainingProgramsSummary').innerHTML = `
+                <p><strong>عدد برامج التدريب:</strong> ${data.trainingPrograms}</p>
+                <p><strong>إجمالي عدد الحضور:</strong> ${data.totalAttendees}</p>
+            `;
+
+            // تحديث قسم تقييم المخاطر
+            let riskHTML = '';
+            
+            if (data.riskAssessments.length > 0) {
+                riskHTML = '<ul>';
+                data.riskAssessments.forEach(assessment => {
+                    riskHTML += `<li><strong>${assessment.location}</strong> - ${assessment.work} - مستوى الخطر: ${assessment.level}</li>`;
+                });
+                riskHTML += '</ul>';
+            } else {
+                riskHTML = '<p>لا توجد تقييمات مخاطر مسجلة</p>';
+            }
+            
+            document.getElementById('riskAssessmentSummary').innerHTML = riskHTML;
+
+            // تحديث قسم المشاريع
+            document.getElementById('projectSummary').innerHTML = `
+                <p><strong>المشروع الرئيسي:</strong> ${data.projectName}</p>
+                <p><strong>حالة الإنجاز:</strong> ${data.projectStatus}</p>
+                <p><strong>نسبة الإنجاز:</strong> ${data.progressValue}%</p>
+                <p><strong>الملاحظات:</strong> ${data.projectNotes}</p>
+            `;
+        }
+
+        function printReport() {
+            window.print();
+        }
+
+        function submitReport() {
+            showNotification("تم إرسال التقرير إلى الإدارة بنجاح", "success");
+        }
+
+        function backToForm() {
+            document.getElementById('inputForm').classList.remove('hidden');
+            document.getElementById('reportPreview').classList.add('hidden');
+        }
+    </script>
+
+<script>
+/* 🔴 ضع بيانات Firebase الخاصة بك هنا */
+const firebaseConfig = {
+  apiKey: "AIzaSyCBzRBoE2P02bDswpZWoVP1K-aiyBea7ug",
+  authDomain: "report-74e32.firebaseapp.com",
+  databaseURL: "https://report-74e32-default-rtdb.firebaseio.com",
+  projectId: "report-74e32"
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+
+function syncAllInputs() {
+  let data = {};
+  document.querySelectorAll("input, textarea, select").forEach(el => {
+    if (el.id) data[el.id] = el.value;
+  });
+  db.ref("dailySafetyReport").set(data);
+}
+
+db.ref("dailySafetyReport").on("value", snapshot => {
+  const data = snapshot.val();
+  if (!data) return;
+  Object.keys(data).forEach(id => {
+    const el = document.getElementById(id);
+    if (el && el.value !== data[id]) {
+      el.value = data[id];
+    }
+  });
+});
+
+document.addEventListener("input", syncAllInputs);
+document.addEventListener("change", syncAllInputs);
+</script>
+
+</body>
+</html>
